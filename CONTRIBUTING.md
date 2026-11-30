@@ -61,3 +61,8 @@ pessoa sem primeiro garantir um revisor disponível.
 Proteção de branch e visibilidade estão documentadas como propostas
 em `docs/engineering/repository-governance.md`; regras efetivas precisam de
 verificação no GitHub e aprovação administrativa.
+
+## Convivência
+
+As interações seguem o [Código de Conduta](CODE_OF_CONDUCT.md). Explique termos e decisões
+para que pessoas novas no projeto consigam participar da revisão.

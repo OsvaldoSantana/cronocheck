@@ -1,8 +1,122 @@
 # CronoCheck
 
-Plataforma em planejamento para auditoria e governança de cronogramas de obras e projetos, com regras determinísticas, evidências rastreáveis e revisão humana.
+**Um projeto de auditoria de cronogramas, com regras explicáveis, evidências e revisão humana.**
 
-> **Estado:** Fase 00 — Descoberta, escopo e requisitos. Nenhuma funcionalidade foi implementada ou homologada. O Gate G0 ainda não foi aprovado.
+![Estado: planejamento](https://img.shields.io/badge/estado-planejamento-8250DF)
+![Produto: não implementado](https://img.shields.io/badge/produto-n%C3%A3o_implementado-BF8700)
+![Python: validadores](https://img.shields.io/badge/Python-validadores-0969DA?logo=python&logoColor=white)
+[![Validação documental](https://github.com/OsvaldoSantana/cronocheck/actions/workflows/repository-quality-gate.yml/badge.svg)](https://github.com/OsvaldoSantana/cronocheck/actions/workflows/repository-quality-gate.yml)
+
+[Propósito](#o-que-é-e-para-quem) · [Estado](#onde-o-projeto-está) ·
+[Explorar](#como-usar-este-repositório) · [Fluxo proposto](#como-o-produto-pretende-funcionar) ·
+[Planejamento](#planejamento-e-decisões) · [Documentação](docs/README.md)
+
+> [!IMPORTANT]
+> **Fase 00 — descoberta e especificação. Gate G0 não aprovado.**
+> O repositório contém documentos, validadores Python e planilhas sintéticas.
+> C#/React são componentes da arquitetura proposta; não há aplicação implementada,
+> interface navegável ou deploy do produto.
+
+**Legenda:** 🟢 Implementado/evidenciado · 🔵 Em andamento documentado · 🟡 Pendente/a definir · 🟣 Experimental · 🔴 Bloqueio/cuidado concreto. A cor sempre acompanha um texto; não indica, sozinha, qualidade ou aprovação.
+
+## O que é e para quem
+
+O CronoCheck pretende ajudar profissionais de planejamento e gestão de obras a encontrar
+problemas em cronogramas, entender por que cada problema foi sinalizado e registrar a
+revisão. Os públicos e jornadas ainda são **hipóteses**, descritas nas
+[personas](docs/product/personas-jtbd.md), sem entrevistas confirmatórias concluídas.
+
+**Visão:** uma plataforma de auditoria e governança de versões de cronogramas. O
+[blueprint](docs/CRONOCHECK_BLUEPRINT_V1.md) organiza esse destino; o
+[PRD](docs/product/prd.md) descreve o escopo proposto do primeiro produto.
+
+## Onde o projeto está
+
+| Camada | Estado | Evidência |
+|---|---|---|
+| Requisitos, domínio e arquitetura | 🔵 Documentados e em revisão | [Estado do projeto](docs/PROJECT_STATE.md) |
+| Planilhas de teste sintéticas | 🟢 Arquivos e validadores versionados | [Catálogo de fixtures](tests/fixtures/README.md) |
+| UX e fluxos | 🟣 Desenhos propostos, sem interface executável | [Fluxos](docs/ux/flows.md) e [wireframes](docs/ux/wireframes.md) |
+| Decisões OQ-01 e OQ-02 | 🟢 Aprovadas no alcance registrado | [Decisões de 14/10/2026](docs/product/decisions-2026-10-14.md) |
+| PRD, OQ-03 a OQ-09 e Gate G0 | 🟡 Aprovação pendente | [Dossiê G0](docs/product/g0-readiness.md) |
+| Aplicação e Fase 01 | 🔴 Não iniciadas; dependem das decisões previstas | [Estado do projeto](docs/PROJECT_STATE.md) |
+
+## Como usar este repositório
+
+### 1. Entender a proposta
+
+Comece pelo [índice guiado](docs/README.md). Depois leia a
+[jornada atual e proposta](docs/product/journey-as-is-to-be.md), o
+[glossário](docs/product/domain-glossary.md) e os
+[pontos que precisam de decisão](docs/product/decision-brief-f00.md).
+
+### 2. Conferir os documentos e exemplos
+
+Requer Python 3; os validadores abaixo usam a biblioteca padrão e não instalam o produto.
+
+```bash
+git clone https://github.com/OsvaldoSantana/cronocheck.git
+cd cronocheck
+python tests/documentation/validate_requirements.py
+python tests/documentation/validate_ux_flows.py
+python tests/documentation/validate_architecture.py
+python tests/fixtures/validate_fixtures.py
+python tests/documentation/validate_governance.py
+python tests/documentation/validate_gate_readiness.py
+```
+
+Os comandos conferem integridade documental, rastreabilidade e estrutura das planilhas.
+Eles não executam um parser de produção, não auditam cronogramas reais e não aprovam o Gate G0.
+
+> [!TIP]
+> *Fixture* é um exemplo de entrada criado para um teste. As planilhas de `tests/fixtures/`
+> são sintéticas e incluem casos válidos e erros deliberados.
+
+## Como o produto pretende funcionar
+
+**Fluxo proposto, ainda não implementado.** Leia os detalhes e alternativas na
+[arquitetura](docs/architecture/context-and-containers.md) e no
+[contrato XLSX](docs/product/xlsx-import-contract-v0.md).
+
+```mermaid
+flowchart TD
+    ENTRADA["Cronograma XLSX"] --> IMPORTACAO["Validar importação e preservar origem"]
+    IMPORTACAO -->|"Entrada inválida"| ERRO["Explicar o erro de importação"]
+    IMPORTACAO -->|"Versão aceita"| AUDITORIA["Executar regras determinísticas"]
+    AUDITORIA --> ACHADOS["Achados ligados às evidências"]
+    ACHADOS --> REVISAO["Revisão humana e registro da decisão"]
+    REVISAO --> HISTORICO["Histórico e comparação de versões"]
+    classDef proposta fill:#fbefff,stroke:#8250df,color:#1f2328
+    classDef cuidado fill:#ffebe9,stroke:#cf222e,color:#1f2328
+    class ENTRADA,IMPORTACAO,AUDITORIA,ACHADOS,REVISAO,HISTORICO proposta
+    class ERRO cuidado
+```
+
+## Planejamento e decisões
+
+| Etapa | Resultado previsto | Estado e próximo critério |
+|---|---|---|
+| **Fase 00** | Descoberta, requisitos, domínio, UX e preparação do gate | 🔵 Documentos elaborados; revisão e validação humana pendentes |
+| **Gate G0** | Deliberar se a base permite avançar | 🟡 Não aprovado; conferir [dossiê](docs/product/g0-readiness.md) e [riscos/KPIs](docs/product/risk-kpi-plan.md) |
+| **Fase 01** | Definições técnicas previstas no blueprint | 🔴 Não iniciada; depende de autorização e decisões correspondentes |
+| **Fases funcionais seguintes** | Construir e validar a aplicação | 🟡 Planejadas no [blueprint](docs/CRONOCHECK_BLUEPRINT_V1.md); não são entregas existentes |
+
+Os registros de planejamento não estabelecem novas datas nesta revisão. A decisão de produto,
+a aprovação arquitetural e a configuração administrativa do GitHub têm registros separados.
+
+## Colaborar e reutilizar
+
+Leia [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) e
+[SECURITY.md](SECURITY.md). Os modelos de issues e PRs já orientam a descrição de evidências.
+Envie somente dados sintéticos autorizados; o repositório é público.
+
+**Licença: a definir.** Não há arquivo LICENSE na base auditada. A definição de uma licença
+de reutilização cabe ao mantenedor; esta documentação não atribui uma licença ao projeto.
+
+## Catálogo detalhado da Fase 00
+
+<details>
+<summary><strong>Abrir entregas, histórico de evolução e referências existentes</strong></summary>
 
 ## Documentação
 
@@ -89,3 +203,5 @@ alterada; o Gate G0 e a Fase 01 permanecem pendentes.
 
 **Gate G0 continua não aprovado.** Essas entregas são preparação para a
 decisão humana; não autorizam F01 nem comprovam funcionalidade C#/React.
+
+</details>
