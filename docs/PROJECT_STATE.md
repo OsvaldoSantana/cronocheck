@@ -1,6 +1,6 @@
 # CronoCheck — Estado do Projeto
 
-**Atualizado em:** 2026-10-15  
+**Atualizado em:** 2026-11-30  
 **Estado:** Fase 00 — descoberta e especificação  
 **Gate G0:** **não aprovado**  
 **Fase 01:** não iniciada  
@@ -16,7 +16,7 @@
 - **PR #9:** fluxos e wireframes CRONO-005 integrados à `main`; merge `f8675dce8dc6338689bc27b5cb29df97e3a406f8`.
 - **PR #11:** ADR-001/002 e C4 L1/L2 propostos integrados à `main`; merge `a01118568d2c99c98dbcb3b715d39ce11598b9e8` (propostas ainda sem aceite arquitetural).
 - **PR #13:** governança e quality gate integrados à `main` em 15/10/2026; merge `f686831ebb3e9ad5724c1a0a52c56d90cac6104a`.
-- **Ciclo documental atual:** branch `docs/f00-gate-readiness` para F00-E05 (Issue #14); prontidão G0, risco e KPIs em análise; validação documental de seis verificadores aprovada (run 38737727799), sem merge automático.
+- **PR #15:** dossiê de prontidão G0, brief de decisões e plano de riscos/KPIs da F00-E05 integrados à `main` em 15/10/2026; merge `16af86a1358e5ba942cc1f195dc120a81c86e71e`. A validação documental de seis verificadores foi aprovada (run 38737727799); revisão humana, decisões e aprovação de G0 permanecem pendentes.
 - Repositório público; nunca incluir dados reais de clientes ou credenciais.
 
 ## Decisões formalmente autorizadas
@@ -47,7 +47,7 @@ Evidência: `docs/product/decisions-2026-10-14.md`, com base em autorização ex
 | CRONO-005 / Issue #8 | Fluxos, wireframes e roteiro de usabilidade integrados à `main` no PR #9; validação documental CI aprovada; testes com usuários e aceite humano pendentes |
 | CRONO-006 / Issue #10 | ADR-001/002 propostos integrados à `main` no PR #11; CI documental aprovado; aceitação formal das ADRs, OQ-04, hospedagem e identidade pendentes |
 | CRONO-007 / Issue #12 | Templates, políticas e quality gate integrados à `main` pelo PR #13; nenhum ruleset nem mudança de visibilidade aplicado; GOV-01/GOV-02 pendentes |
-| F00-E05 / Issue #14 | Dossiê de prontidão G0, brief de OQ-03..09 e plano R-01..09/KPI-01..03 em branch; revisão e aprovação pendentes |
+| F00-E05 / Issue #14 | Dossiê de prontidão G0, brief de OQ-03..09 e plano R-01..09/KPI-01..03 integrados à `main` pelo PR #15; revisão humana e aprovação pendentes |
 
 | Gate G0 | Não aprovado |
 
