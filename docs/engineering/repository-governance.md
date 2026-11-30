@@ -62,6 +62,7 @@ demanda. Roda os validadores já existentes:
 - `tests/documentation/validate_architecture.py`
 - `tests/fixtures/validate_fixtures.py`
 - `tests/documentation/validate_governance.py`
+- `tests/documentation/validate_gate_readiness.py`
 
 Ele usa apenas Python da imagem GitHub Actions, sem segredos, em evento
 `pull_request` (não `pull_request_target`), com permissão `contents: read`.
